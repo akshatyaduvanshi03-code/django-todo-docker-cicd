@@ -1,5 +1,7 @@
 # Django To-Do App — Docker, Docker Compose & GitHub Actions CI/CD (PBL Assignment)
 
+**Student:** Akshat Aditya Singh · **SAP ID:** 590018789
+
 A containerized **Django To-Do CRUD application** (sourced from `Lab/Experiment-15/django_todo_app` in the main [backend](https://github.com/akshatyaduvanshi03-code/backend) repository) with:
 
 - `Dockerfile` for production Gunicorn + WhiteNoise + SQLite containerization
