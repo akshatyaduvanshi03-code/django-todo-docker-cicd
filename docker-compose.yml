@@ -1,0 +1,21 @@
+services:
+  django-todo:
+    build: .
+    container_name: django-todo-app
+    ports:
+      - "8000:8000"
+    environment:
+      - DJANGO_DEBUG=0
+      - DJANGO_ALLOWED_HOSTS=localhost,127.0.0.1,0.0.0.0
+      - DB_PATH=/app/data/db.sqlite3
+    volumes:
+      - todo_data:/app/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+volumes:
+  todo_data:

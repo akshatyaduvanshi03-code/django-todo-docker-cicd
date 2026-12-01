@@ -1,0 +1,16 @@
+{% extends 'todo/base.html' %}
+
+{% block title %}Edit Task{% endblock %}
+
+{% block content %}
+    <h1>Edit task</h1>
+    <p class="subtitle">Update the task description and save your changes.</p>
+    <form class="editor" method="post">
+        {% csrf_token %}
+        <input type="text" name="title" value="{{ task.title }}" maxlength="200" required autofocus>
+        <div class="form-actions">
+            <button type="submit">Save changes</button>
+            <a class="back-link" href="{% url 'task_list' %}">Cancel</a>
+        </div>
+    </form>
+{% endblock %}

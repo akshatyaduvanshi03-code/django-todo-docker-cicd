@@ -1,0 +1,17 @@
+<li class="task-row">
+    <div class="task-title {% if task.completed %}completed{% endif %}">
+        {{ task.title }}
+        {% if task.completed %}<span class="status">Completed</span>{% else %}<span class="status pending">Pending</span>{% endif %}
+    </div>
+    <div class="actions">
+        <a class="action-link" href="{% url 'edit_task' task.id %}">Edit</a>
+        <form method="post" action="{% url 'toggle_task' task.id %}">
+            {% csrf_token %}
+            <button class="action-button" type="submit">{% if task.completed %}Reopen{% else %}Complete{% endif %}</button>
+        </form>
+        <form method="post" action="{% url 'delete_task' task.id %}" onsubmit="return confirm('Delete this task?');">
+            {% csrf_token %}
+            <button class="action-button danger" type="submit">Delete</button>
+        </form>
+    </div>
+</li>
