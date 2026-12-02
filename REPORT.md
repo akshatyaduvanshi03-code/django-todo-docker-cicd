@@ -2,7 +2,7 @@
 
 **Course:** Backend Development  
 **Experiment:** 15  
-**Student:** Akshat Aditya Singh  
+**Student:** AKSHAT ADITYA SINGH  
 **SAP ID:** 590018789  
 **Platform:** Windows 11 + Docker Desktop  
 **Application:** Django Todo Manager
